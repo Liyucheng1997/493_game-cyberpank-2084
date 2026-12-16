@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@playwright/test": "^1.66.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  },
+  "name": "cyberpunk-2084",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/game.js --bundle --outfile=game.js --minify --legal-comments=external --loader:.png=dataurl",
+    "test": "node tools/test.mjs",
+    "route": "node tools/route.mjs",
+    "release": "npm run build && node tools/package.mjs"
+  }
+}
